@@ -83,9 +83,7 @@ describe('ExpenseService', () => {
 
     it('should throw NotFoundException when expense does not exist', async () => {
       repository.findOne!.mockResolvedValue(null);
-      await expect(service.findOne('999')).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(service.findOne('999')).rejects.toThrow(NotFoundException);
     });
   });
 

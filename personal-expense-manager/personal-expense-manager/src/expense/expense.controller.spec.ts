@@ -27,9 +27,7 @@ describe('ExpenseController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ExpenseController],
-      providers: [
-        { provide: ExpenseService, useValue: mockExpenseService },
-      ],
+      providers: [{ provide: ExpenseService, useValue: mockExpenseService }],
     }).compile();
 
     controller = module.get<ExpenseController>(ExpenseController);

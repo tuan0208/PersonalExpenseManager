@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { AppModule } from './../src/app.module';
 
 describe('AppController (e2e)', () => {
@@ -16,14 +16,17 @@ describe('AppController (e2e)', () => {
   });
 
   it('/ (GET)', () => {
-    return request(app.getHttpServer())
+    const server = app.getHttpServer() as Parameters<typeof request>[0];
+    return request(server)
       .get('/')
       .expect(200)
       .expect('Personal Expense Manager API is running!');
   });
 
   it('/expenses (POST) then (GET)', async () => {
-    const createRes = await request(app.getHttpServer())
+    const server = app.getHttpServer() as Parameters<typeof request>[0];
+
+    const createRes = await request(server)
       .post('/expenses')
       .send({
         amount: 100000,
@@ -33,9 +36,9 @@ describe('AppController (e2e)', () => {
       })
       .expect(201);
 
-    expect(createRes.body.amount).toBe(100000);
+    expect(createRes.body).toHaveProperty('amount', 100000);
 
-    await request(app.getHttpServer()).get('/expenses').expect(200);
+    await request(server).get('/expenses').expect(200);
   });
 
   afterEach(async () => {
